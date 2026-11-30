@@ -1,0 +1,108 @@
+Database,Database Description,Business Area,Number of Tables
+default_agent_gateway,"contains Routes, Shipping. Contains Configuration, Master Data data.",Evaluate,140
+default_alertnotification,"contains Facility, Loads, Organization, Routes, Shipping. Contains Configuration, Master Data, Reference Data data.",Evaluate,148
+default_asset_manager,"contains Routes, Shipping. Contains Configuration, Master Data data.",Evaluate,249
+default_audit,"(Item, Facility, Carrier, Customer, Vendor, Employee, Location)",Evaluate,
+default_authserver,contains authentication Information,Evaluate,13
+default_aux_svcs,"Orders, Shipments, Receipts, Inventory transactions, Loads, Moves, Allocations",Evaluate,
+default_booking,"contains Routes, Shipping. Contains Audit/Change History, Configuration, Master Data data.",Evaluate,185
+default_parcel,"contains Routes, Shipping. Contains Configuration, Master Data data.",Evaluate,171
+default_payload_translation,"Contains operational, reference, configuration, and supporting data for payload translation.",Evaluate,133
+default_rf_config,"contains Routes, Shipping. Contains Configuration data.",Evaluate,130
+default_rre,"contains Routes, Shipping. Contains Master Data data.",Evaluate,129
+default_spe,"contains Carriers, Item/Product, Locations, Planning, Routes and 2 more areas. Contains Configuration, Master Data, Reference Data, Transactional data.",Evaluate,193
+default_srp,"Contains operational, reference, configuration, and supporting data for srp.",Evaluate,133
+default_ssp,"contains Routes, Shipping. Contains Master Data data.",Evaluate,133
+default_tfe,"Contains operational, reference, configuration, and supporting data for tfe.",Evaluate,130
+default_organization,"Contains operational, reference, configuration, and supporting data for organization.",Shared,232
+default_slotting,"contains Routes, Shipping. Contains Configuration, Master Data data.",Shared,271
+default_carrierportalui_facade,"Contains operational, reference, configuration, and supporting data for carrierportalui facade.",System,171
+default_commonui_facade,"Contains operational, reference, configuration, and supporting data for commonui facade.",System,188
+default_commonutil,"contains Routes, Shipping. Contains Configuration, Master Data data.",System,174
+default_composer,"Contains operational, reference, configuration, and supporting data for composer.",System,185
+default_config_monkey,"contains Routes, Shipping. Contains Configuration data.",System,179
+default_configstore,"Contains operational, reference, configuration, and supporting data for configstore.",System,121
+default_configsync,"contains Customer, Loads, Organization, Routes, Shipping and 3 more areas. Contains Configuration data.",System,197
+default_controller,"Contains operational, reference, configuration, and supporting data for controller.",System,119
+default_device_integration,"Contains operational, reference, configuration, and supporting data for device integration.",System,176
+default_dmmobile_facade,"contains Routes, Shipping. Contains Configuration, Master Data data.",System,145
+default_dmui_facade,"Contains operational, reference, configuration, and supporting data for dmui facade.",System,207
+default_dmui_search,"contains Routes, Shipping. Contains Configuration, Master Data data.",System,187
+default_document_manager,"Contains operational, reference, configuration, and supporting data for document manager.",System,167
+default_dsp,"contains Routes, Shipping. Contains Master Data data.",System,132
+default_edge_router,"Contains operational, reference, configuration, and supporting data for edge router.",System,135
+default_elasticsearch,"contains Routes, Shipping. Contains Configuration, Master Data data.",System,95
+default_email,"Contains operational, reference, configuration, and supporting data for email.",System,146
+default_ext_macc_dataconversion,"contains Item/Product, Loads, Locations. Contains Master Data, Transactional data.",System,11
+default_frameworkuifacade,"Contains operational, reference, configuration, and supporting data for frameworkuifacade.",System,138
+default_gravina,"Contains operational, reference, configuration, and supporting data for gravina.",System,7
+default_jasper_engine_v6206,"Contains operational, reference, configuration, and supporting data for jasper engine v6206.",System,113
+default_jasper_engine_v70,"Contains operational, reference, configuration, and supporting data for jasper engine v70.",System,115
+default_keycloak,"contains Routes, Shipping. Contains Configuration, Master Data data.",System,99
+default_maki,"contains Routes, Shipping. Contains Configuration, Master Data data.",System,114
+default_markmagic,"Contains operational, reference, configuration, and supporting data for markmagic.",System,112
+default_message_router,"contains Routes, Shipping. Contains Configuration, Master Data data.",System,165
+default_messenger,"Contains operational, reference, configuration, and supporting data for messenger.",System,129
+default_milestone_monitor,"contains Routes, Shipping. Contains Configuration, Master Data data.",System,139
+default_monitor,"Contains operational, reference, configuration, and supporting data for monitor.",System,97
+default_nexus,"contains Routes, Shipping. Contains Configuration, Master Data data.",System,112
+default_print_config,"contains Routes, Shipping. Contains Configuration data.",System,122
+default_proactive,"Contains operational, reference, configuration, and supporting data for proactive.",System,177
+default_tms_search,"contains Routes, Shipping. Contains Configuration, Master Data data.",System,209
+default_tmsui_facade,"Contains operational, reference, configuration, and supporting data for tmsui facade.",System,147
+default_tracking,"contains Routes, Shipping. Contains Configuration, Master Data data.",System,185
+default_trp,"Contains operational, reference, configuration, and supporting data for trp.",System,159
+default_ui_proxy,"contains Routes, Shipping. Contains Configuration, Master Data data.",System,120
+default_wiretap,"contains Routes, Shipping. Contains Configuration, Master Data data.",System,157
+default_xauth,"contains Routes, Shipping. Contains Configuration, Master Data data.",System,131
+default_xboundauth,"Contains operational, reference, configuration, and supporting data for xboundauth.",System,98
+default_xint,"contains Routes, Shipping. Contains Configuration, Master Data data.",System,137
+default_appointment,,Transportation,
+default_broadcast_tender,"Current Order Status, Current shipment status, inventory status, load/status",Transportation,
+default_carrier,"contains Carriers, Routes, Shipping. Contains Configuration, Master Data data.",Transportation,196
+default_carrier_claim,"Audit tables, who changed something, what did they change, change timestamps etc",Transportation,
+default_carrier_invoice,"contains Carriers, Routes, Shipping. Contains Configuration, Master Data data.",Transportation,171
+default_carrier_manager,"Contains operational, reference, configuration, and supporting data for carrier manager.",Transportation,131
+default_carrier_performance_factor,"contains Carriers, Routes, Shipping. Contains Configuration, Master Data data.",Transportation,167
+default_carrier_shipment,"Contains operational, reference, configuration, and supporting data for carrier shipment.",Transportation,188
+default_carrier_tracking,"contains Routes, Shipping. Contains Master Data data.",Transportation,133
+default_claim,"contains Routes, Shipping. Contains Configuration, Master Data data.",Transportation,216
+default_dispatch,"contains Routes, Shipping. Contains Configuration, Master Data data.",Transportation,273
+default_distancetime,"Contains operational, reference, configuration, and supporting data for distancetime.",Transportation,175
+default_facility,"Contains operational, reference, configuration, and supporting data for facility.",Transportation,243
+default_feasibility,"contains Routes, Shipping. Contains Configuration, Master Data data.",Transportation,156
+default_geo,"contains Routes, Shipping. Contains Configuration, Master Data data.",Transportation,121
+default_invoice,"Contains operational, reference, configuration, and supporting data for invoice.",Transportation,334
+default_lane_manager,"Contains operational, reference, configuration, and supporting data for lane manager.",Transportation,274
+default_routing,"Contains operational, reference, configuration, and supporting data for routing.",Transportation,341
+default_scheduler,"Contains operational, reference, configuration, and supporting data for scheduler.",Transportation,103
+default_shipconfirm,"contains Shipping. Contains Configuration, Master Data data.",Transportation,192
+default_shipment,"Contains operational, reference, configuration, and supporting data for shipment.",Transportation,341
+default_tender,"contains Routes, Shipping, Tendering. Contains Configuration, Master Data data.",Transportation,183
+default_vendor,"Contains operational, reference, configuration, and supporting data for vendor.",Transportation,275
+default_vendor_request,"contains Routes, Shipping, Vendor. Contains Configuration, Master Data data.",Transportation,258
+default_vendor_shipment,"Contains operational, reference, configuration, and supporting data for vendor shipment.",Transportation,216
+default_agg_sc,Primarily a Warehouse table. Example: tables in default_receiving,Warehousing,
+default_cost_allocation,"contains Locations, Shipping. Contains Configuration, Master Data data.",Warehousing,202
+default_cubing,"Contains operational, reference, configuration, and supporting data for cubing.",Warehousing,194
+default_dcallocation,"contains Locations, Shipping. Contains Configuration, Master Data data.",Warehousing,249
+default_dcconsolidation,"Contains operational, reference, configuration, and supporting data for dcconsolidation.",Warehousing,182
+default_dcinventory,"contains Inventory. Contains Configuration, Master Data data.",Warehousing,386
+default_dclayout,"Contains operational, reference, configuration, and supporting data for dclayout.",Warehousing,169
+default_dcorder,"contains Routes, Shipping. Contains Configuration, Transactional data.",Warehousing,317
+default_dcshipping,"Contains operational, reference, configuration, and supporting data for dcshipping.",Warehousing,267
+default_detention,"contains Routes, Shipping. Contains Configuration, Master Data data.",Warehousing,159
+default_inventory_management,"contains Inventory. Contains Configuration, Master Data data.",Warehousing,297
+default_item_master,"contains Item/Product, Routes, Shipping. Contains Configuration, Master Data data.",Warehousing,262
+default_lmcore,"contains Routes, Shipping. Contains Configuration, Master Data data.",Warehousing,404
+default_lmincentivepay,"Contains operational, reference, configuration, and supporting data for lmincentivepay.",Warehousing,203
+default_lminteraction,"contains Routes, Shipping. Contains Configuration, Master Data data.",Warehousing,206
+default_lpn_disposition,"Contains operational, reference, configuration, and supporting data for lpn disposition.",Warehousing,208
+default_pickpack,"contains Routes, Shipping. Contains Configuration, Master Data data.",Warehousing,171
+default_pix,"Contains operational, reference, configuration, and supporting data for pix.",Warehousing,193
+default_putaway,"contains Putaway. Contains Configuration, Master Data data.",Warehousing,240
+default_receiving,"Contains operational, reference, configuration, and supporting data for receiving.",Warehousing,311
+default_sorting,"Contains operational, reference, configuration, and supporting data for sorting.",Warehousing,235
+default_task,"Contains operational, reference, configuration, and supporting data for task.",Warehousing,230
+default_workrelease,"Contains operational, reference, configuration, and supporting data for workrelease.",Warehousing,241
+default_yard_management,"Contains operational, reference, configuration, and supporting data for yard management.",Warehousing,294
