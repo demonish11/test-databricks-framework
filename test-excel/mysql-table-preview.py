@@ -1,6 +1,7 @@
 # Databricks notebook source
 # Scan MySQL databases (from Frequency.csv) → list tables → use timestamp
 # columns to estimate insert frequency → recommend HOURLY vs DAILY jobs.
+# Prefer CREATED_TIMESTAMP, then UPDATED_TIMESTAMP, when present on the table.
 
 # INPUT / OUTPUT — set these at the top of the notebook (widgets):
 #   frequency_csv_path  → input list of databases (blank = built-in Frequency.csv)
@@ -56,8 +57,13 @@ MYSQL_PWD = dbutils.secrets.get(scope=SECRET_SCOPE, key="password")
 MYSQL_JDBC_DRIVER = "com.mysql.cj.jdbc.Driver"
 IDENTIFIER_PATTERN = re.compile(r"^[A-Za-z0-9_]+$")
 
-# Prefer CREATE/INSERT style columns for *insert* frequency.
+# Exact columns confirmed on this MySQL estate — always prefer these first.
+PREFERRED_CREATE_COL = "CREATED_TIMESTAMP"
+PREFERRED_UPDATE_COL = "UPDATED_TIMESTAMP"
+
+# Fallback CREATE/INSERT style names for *insert* frequency when preferred cols are absent.
 CREATE_NAME_HINTS = (
+    PREFERRED_CREATE_COL,
     "CREATED_DTTM",
     "CREATED_DATETIME",
     "CREATEDATETIME",
@@ -74,6 +80,7 @@ CREATE_NAME_HINTS = (
 )
 
 UPDATE_NAME_HINTS = (
+    PREFERRED_UPDATE_COL,
     "UPDATED_DTTM",
     "UPDATED_DATETIME",
     "UPDATEDATETIME",
@@ -251,22 +258,31 @@ def _quote_ident(name: str) -> str:
 
 
 def _rank_insert_ts(col_name: str, data_type: str) -> tuple:
-    """Lower score = better insert-frequency timestamp."""
+    """Lower score = better insert-frequency timestamp.
+
+    Prefer exact estate columns CREATED_TIMESTAMP then UPDATED_TIMESTAMP,
+    then other create/update hint names, then any remaining datetime col.
+    """
     name_u = col_name.upper()
     dtype = (data_type or "").lower()
     is_dt = any(t in dtype for t in DATETIME_TYPES)
     if not is_dt:
         return (99, name_u)
-    if name_u in CREATE_NAME_HINTS or any(h in name_u for h in ("CREATE", "INSERT")):
+    if name_u == PREFERRED_CREATE_COL:
         return (0, name_u)
-    if name_u in UPDATE_NAME_HINTS or any(h in name_u for h in ("UPDATE", "MODIF", "LAST_UPD")):
+    if name_u == PREFERRED_UPDATE_COL:
+        return (1, name_u)
+    if name_u in CREATE_NAME_HINTS or any(h in name_u for h in ("CREATE", "INSERT")):
         return (2, name_u)
+    if name_u in UPDATE_NAME_HINTS or any(h in name_u for h in ("UPDATE", "MODIF", "LAST_UPD")):
+        return (3, name_u)
     return (5, name_u)
 
 
 def _pick_timestamp_column(columns: list[dict]) -> Optional[dict]:
+    """Pick one frequency column: CREATED_TIMESTAMP > UPDATED_TIMESTAMP > other hints."""
     ranked = sorted(
-        (( _rank_insert_ts(c["column_name"], c["data_type"]), c) for c in columns),
+        ((_rank_insert_ts(c["column_name"], c["data_type"]), c) for c in columns),
         key=lambda item: item[0],
     )
     for score, col in ranked:
