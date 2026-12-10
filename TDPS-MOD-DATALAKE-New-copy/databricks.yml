@@ -1,0 +1,16 @@
+bundle:
+  name: S0TDPTSXX-Mod-DataLake
+
+include:
+  - configs/vars_base.yml
+  - resources/jobs/azuresql_etl_jobs.yml
+  - targets/dev.yml
+  - targets/tst.yml
+  - targets/stg.yml
+  - targets/prd.yml
+
+sync:
+  paths:
+    - src
+    - configs
+    - resources

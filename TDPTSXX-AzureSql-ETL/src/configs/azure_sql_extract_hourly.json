@@ -2,6 +2,101 @@
   "default_entity_name": "DispatchNonDrivingStandard",
   "time_grain": "HOURLY",
   "entities": {
+    "DispatchGateFacility": {
+      "entity_name": "DispatchGateFacility",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.DispatchGateFacility",
+        "columns": [
+          "DispatchGateFacilityID",
+          "DispatchAlias",
+          "GateID",
+          "FacilityAlias",
+          "DivisionID",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UpdatedUserID"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT DispatchGateFacilityID, DispatchAlias, GateID, FacilityAlias, DivisionID, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.DispatchGateFacility WHERE 1=1",
+          "tst": "SELECT DispatchGateFacilityID, DispatchAlias, GateID, FacilityAlias, DivisionID, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.DispatchGateFacility WHERE 1=1",
+          "stg": "SELECT DispatchGateFacilityID, DispatchAlias, GateID, FacilityAlias, DivisionID, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.DispatchGateFacility WHERE 1=1",
+          "prd": "SELECT DispatchGateFacilityID, DispatchAlias, GateID, FacilityAlias, DivisionID, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.DispatchGateFacility WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_dispatchgatefacility",
+        "global_temp_view_name": "azuresql_extract_dispatchgatefacility",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_dispatchgatefacility",
+        "global_temp_view_name": "azuresql_transform_dispatchgatefacility",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": true,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "DispatchGateFacility"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "DispatchGateFacilityID"
+        ],
+        "dedupe_key_columns": [
+          "DispatchGateFacilityID"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": true,
+        "target_entity": "TDPS_DispatchGateFacility",
+        "target_uc_schema": "transportation_dispatchsite_raw",
+        "target_file_path": "/Publix/Transportation/DispatchSite/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
     "DispatchNonDrivingStandard": {
       "entity_name": "DispatchNonDrivingStandard",
       "jdbc": {
@@ -56,13 +151,1567 @@
       },
       "target": {
         "write_enabled": true,
-        "primary_key_columns": ["DispatchAlias"],
-        "dedupe_key_columns": ["DispatchAlias"],
-        "dedupe_order_columns": ["UpdatedDateTime", "CreatedDateTime"],
+        "primary_key_columns": [
+          "DispatchAlias"
+        ],
+        "dedupe_key_columns": [
+          "DispatchAlias"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
         "raw_merge_on_primary_key": true,
         "target_entity": "TDPS_DispatchNonDrivingStandard",
         "target_uc_schema": "transportation_dispatchsite_raw",
         "target_file_path": "/Publix/Transportation/DispatchSite/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "DriverAssignment": {
+      "entity_name": "DriverAssignment",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.DriverAssignment",
+        "columns": [
+          "DriverAssignmentID",
+          "DriverID",
+          "DispatchAlias",
+          "DriverNumber",
+          "DisplayNumber",
+          "DriverType",
+          "EffectiveStartDate",
+          "EffectiveEndDate",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UpdatedUserID"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT DriverAssignmentID, DriverID, DispatchAlias, DriverNumber, DisplayNumber, DriverType, EffectiveStartDate, EffectiveEndDate, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.DriverAssignment WHERE 1=1",
+          "tst": "SELECT DriverAssignmentID, DriverID, DispatchAlias, DriverNumber, DisplayNumber, DriverType, EffectiveStartDate, EffectiveEndDate, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.DriverAssignment WHERE 1=1",
+          "stg": "SELECT DriverAssignmentID, DriverID, DispatchAlias, DriverNumber, DisplayNumber, DriverType, EffectiveStartDate, EffectiveEndDate, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.DriverAssignment WHERE 1=1",
+          "prd": "SELECT DriverAssignmentID, DriverID, DispatchAlias, DriverNumber, DisplayNumber, DriverType, EffectiveStartDate, EffectiveEndDate, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.DriverAssignment WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_driverassignment",
+        "global_temp_view_name": "azuresql_extract_driverassignment",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_driverassignment",
+        "global_temp_view_name": "azuresql_transform_driverassignment",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": true,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "DriverAssignment"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "DriverAssignmentID"
+        ],
+        "dedupe_key_columns": [
+          "DriverAssignmentID"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": true,
+        "target_entity": "TDPS_DriverAssignment",
+        "target_uc_schema": "transportation_driver_raw",
+        "target_file_path": "/Publix/Transportation/Driver/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "DriverShiftActivity": {
+      "entity_name": "DriverShiftActivity",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.DriverShiftActivity",
+        "columns": [
+          "DriverShiftActivityID",
+          "DriverID",
+          "ActivityType",
+          "ActivityTimeStamp",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UpdatedUserID"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT DriverShiftActivityID, DriverID, ActivityType, ActivityTimeStamp, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.DriverShiftActivity WHERE 1=1",
+          "tst": "SELECT DriverShiftActivityID, DriverID, ActivityType, ActivityTimeStamp, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.DriverShiftActivity WHERE 1=1",
+          "stg": "SELECT DriverShiftActivityID, DriverID, ActivityType, ActivityTimeStamp, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.DriverShiftActivity WHERE 1=1",
+          "prd": "SELECT DriverShiftActivityID, DriverID, ActivityType, ActivityTimeStamp, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.DriverShiftActivity WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_drivershiftactivity",
+        "global_temp_view_name": "azuresql_extract_drivershiftactivity",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_drivershiftactivity",
+        "global_temp_view_name": "azuresql_transform_drivershiftactivity",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": true,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "DriverShiftActivity"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "DriverShiftActivityID"
+        ],
+        "dedupe_key_columns": [
+          "DriverShiftActivityID"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": true,
+        "target_entity": "TDPS_DriverShiftActivity",
+        "target_uc_schema": "transportation_driver_raw",
+        "target_file_path": "/Publix/Transportation/Driver/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "FacilityTransit": {
+      "entity_name": "FacilityTransit",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.FacilityTransit",
+        "columns": [
+          "OriginFacilityAlias",
+          "DestinationFacilityAlias",
+          "Mileage",
+          "DriveMinutes",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UpdatedUserID"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT OriginFacilityAlias, DestinationFacilityAlias, Mileage, DriveMinutes, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.FacilityTransit WHERE 1=1",
+          "tst": "SELECT OriginFacilityAlias, DestinationFacilityAlias, Mileage, DriveMinutes, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.FacilityTransit WHERE 1=1",
+          "stg": "SELECT OriginFacilityAlias, DestinationFacilityAlias, Mileage, DriveMinutes, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.FacilityTransit WHERE 1=1",
+          "prd": "SELECT OriginFacilityAlias, DestinationFacilityAlias, Mileage, DriveMinutes, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.FacilityTransit WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_facilitytransit",
+        "global_temp_view_name": "azuresql_extract_facilitytransit",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_facilitytransit",
+        "global_temp_view_name": "azuresql_transform_facilitytransit",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": true,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "FacilityTransit"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "OriginFacilityAlias",
+          "DestinationFacilityAlias"
+        ],
+        "dedupe_key_columns": [
+          "OriginFacilityAlias",
+          "DestinationFacilityAlias"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": true,
+        "target_entity": "TDPS_FacilityTransit",
+        "target_uc_schema": "transportation_facility_raw",
+        "target_file_path": "/Publix/Transportation/Facility/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "Route": {
+      "entity_name": "Route",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.Route",
+        "columns": [
+          "RouteID",
+          "ShipmentCode",
+          "RouteName",
+          "DispatchAlias",
+          "RouteGroupId",
+          "EstimatedStartDateTime",
+          "EstimatedEndDateTime",
+          "PlannedStartDateTime",
+          "PlannedEndDateTime",
+          "PlannedDuration",
+          "PlannedDistance",
+          "PlannedPay",
+          "LatestDepartureDateTime",
+          "TractorID",
+          "TrailerID",
+          "TrailerType",
+          "TrailerTrackedIndicator",
+          "DispatchSiteDriverFleetId",
+          "OriginFacilityAlias",
+          "DestinationFacilityAlias",
+          "RouteStatusCode",
+          "PreviousRouteStatusCode",
+          "RouteType",
+          "SourceSystemId",
+          "RouteSequenceNumber",
+          "ReleaseReasonID",
+          "CarrierCode",
+          "IsOverTheRoad",
+          "IsPrivateFleet",
+          "IsRelay",
+          "RelayShipmentCode",
+          "NextShipmentCode",
+          "IsPrinted",
+          "PreTripDuration",
+          "PostTripDuration",
+          "LoaderInitials",
+          "DoorNumber",
+          "LoadStartTime",
+          "LoadCloseTime",
+          "TrailerTemperature",
+          "TrailerTempVerifiedTime",
+          "SpecialInstructions",
+          "GateOutDateTime",
+          "GateOutInitials",
+          "OriginalLoadCloseTime",
+          "OriginalLoaderInitials",
+          "LoadCloseReasonCode",
+          "SensorSetPoint",
+          "SensorReturn01",
+          "SensorLastPing",
+          "DefrostIndicator",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UpdatedUserId",
+          "Direction"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT RouteID, ShipmentCode, RouteName, DispatchAlias, RouteGroupId, EstimatedStartDateTime, EstimatedEndDateTime, PlannedStartDateTime, PlannedEndDateTime, PlannedDuration, PlannedDistance, PlannedPay, LatestDepartureDateTime, TractorID, TrailerID, TrailerType, TrailerTrackedIndicator, DispatchSiteDriverFleetId, OriginFacilityAlias, DestinationFacilityAlias, RouteStatusCode, PreviousRouteStatusCode, RouteType, SourceSystemId, RouteSequenceNumber, ReleaseReasonID, CarrierCode, IsOverTheRoad, IsPrivateFleet, IsRelay, RelayShipmentCode, NextShipmentCode, IsPrinted, PreTripDuration, PostTripDuration, LoaderInitials, DoorNumber, LoadStartTime, LoadCloseTime, TrailerTemperature, TrailerTempVerifiedTime, SpecialInstructions, GateOutDateTime, GateOutInitials, OriginalLoadCloseTime, OriginalLoaderInitials, LoadCloseReasonCode, SensorSetPoint, SensorReturn01, SensorLastPing, DefrostIndicator, CreatedDateTime, UpdatedDateTime, UpdatedUserId, Direction FROM dbo.Route WHERE 1=1",
+          "tst": "SELECT RouteID, ShipmentCode, RouteName, DispatchAlias, RouteGroupId, EstimatedStartDateTime, EstimatedEndDateTime, PlannedStartDateTime, PlannedEndDateTime, PlannedDuration, PlannedDistance, PlannedPay, LatestDepartureDateTime, TractorID, TrailerID, TrailerType, TrailerTrackedIndicator, DispatchSiteDriverFleetId, OriginFacilityAlias, DestinationFacilityAlias, RouteStatusCode, PreviousRouteStatusCode, RouteType, SourceSystemId, RouteSequenceNumber, ReleaseReasonID, CarrierCode, IsOverTheRoad, IsPrivateFleet, IsRelay, RelayShipmentCode, NextShipmentCode, IsPrinted, PreTripDuration, PostTripDuration, LoaderInitials, DoorNumber, LoadStartTime, LoadCloseTime, TrailerTemperature, TrailerTempVerifiedTime, SpecialInstructions, GateOutDateTime, GateOutInitials, OriginalLoadCloseTime, OriginalLoaderInitials, LoadCloseReasonCode, SensorSetPoint, SensorReturn01, SensorLastPing, DefrostIndicator, CreatedDateTime, UpdatedDateTime, UpdatedUserId, Direction FROM dbo.Route WHERE 1=1",
+          "stg": "SELECT RouteID, ShipmentCode, RouteName, DispatchAlias, RouteGroupId, EstimatedStartDateTime, EstimatedEndDateTime, PlannedStartDateTime, PlannedEndDateTime, PlannedDuration, PlannedDistance, PlannedPay, LatestDepartureDateTime, TractorID, TrailerID, TrailerType, TrailerTrackedIndicator, DispatchSiteDriverFleetId, OriginFacilityAlias, DestinationFacilityAlias, RouteStatusCode, PreviousRouteStatusCode, RouteType, SourceSystemId, RouteSequenceNumber, ReleaseReasonID, CarrierCode, IsOverTheRoad, IsPrivateFleet, IsRelay, RelayShipmentCode, NextShipmentCode, IsPrinted, PreTripDuration, PostTripDuration, LoaderInitials, DoorNumber, LoadStartTime, LoadCloseTime, TrailerTemperature, TrailerTempVerifiedTime, SpecialInstructions, GateOutDateTime, GateOutInitials, OriginalLoadCloseTime, OriginalLoaderInitials, LoadCloseReasonCode, SensorSetPoint, SensorReturn01, SensorLastPing, DefrostIndicator, CreatedDateTime, UpdatedDateTime, UpdatedUserId, Direction FROM dbo.Route WHERE 1=1",
+          "prd": "SELECT RouteID, ShipmentCode, RouteName, DispatchAlias, RouteGroupId, EstimatedStartDateTime, EstimatedEndDateTime, PlannedStartDateTime, PlannedEndDateTime, PlannedDuration, PlannedDistance, PlannedPay, LatestDepartureDateTime, TractorID, TrailerID, TrailerType, TrailerTrackedIndicator, DispatchSiteDriverFleetId, OriginFacilityAlias, DestinationFacilityAlias, RouteStatusCode, PreviousRouteStatusCode, RouteType, SourceSystemId, RouteSequenceNumber, ReleaseReasonID, CarrierCode, IsOverTheRoad, IsPrivateFleet, IsRelay, RelayShipmentCode, NextShipmentCode, IsPrinted, PreTripDuration, PostTripDuration, LoaderInitials, DoorNumber, LoadStartTime, LoadCloseTime, TrailerTemperature, TrailerTempVerifiedTime, SpecialInstructions, GateOutDateTime, GateOutInitials, OriginalLoadCloseTime, OriginalLoaderInitials, LoadCloseReasonCode, SensorSetPoint, SensorReturn01, SensorLastPing, DefrostIndicator, CreatedDateTime, UpdatedDateTime, UpdatedUserId, Direction FROM dbo.Route WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_route",
+        "global_temp_view_name": "azuresql_extract_route",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_route",
+        "global_temp_view_name": "azuresql_transform_route",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": true,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "Route"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "RouteID"
+        ],
+        "dedupe_key_columns": [
+          "RouteID"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": true,
+        "target_entity": "TDPS_Route",
+        "target_uc_schema": "transportation_route_raw",
+        "target_file_path": "/Publix/Transportation/Route/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "RouteGroup": {
+      "entity_name": "RouteGroup",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.RouteGroup",
+        "columns": [
+          "RouteGroupId",
+          "Name",
+          "ProductCategory",
+          "SequenceNumber",
+          "DispatchAlias",
+          "SourceSystemCode",
+          "SentFlag",
+          "SentDateTime",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UserId"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT RouteGroupId, Name, ProductCategory, SequenceNumber, DispatchAlias, SourceSystemCode, SentFlag, SentDateTime, CreatedDateTime, UpdatedDateTime, UserId FROM dbo.RouteGroup WHERE 1=1",
+          "tst": "SELECT RouteGroupId, Name, ProductCategory, SequenceNumber, DispatchAlias, SourceSystemCode, SentFlag, SentDateTime, CreatedDateTime, UpdatedDateTime, UserId FROM dbo.RouteGroup WHERE 1=1",
+          "stg": "SELECT RouteGroupId, Name, ProductCategory, SequenceNumber, DispatchAlias, SourceSystemCode, SentFlag, SentDateTime, CreatedDateTime, UpdatedDateTime, UserId FROM dbo.RouteGroup WHERE 1=1",
+          "prd": "SELECT RouteGroupId, Name, ProductCategory, SequenceNumber, DispatchAlias, SourceSystemCode, SentFlag, SentDateTime, CreatedDateTime, UpdatedDateTime, UserId FROM dbo.RouteGroup WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_routegroup",
+        "global_temp_view_name": "azuresql_extract_routegroup",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_routegroup",
+        "global_temp_view_name": "azuresql_transform_routegroup",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": true,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "RouteGroup"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "RouteGroupId"
+        ],
+        "dedupe_key_columns": [
+          "RouteGroupId"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": true,
+        "target_entity": "TDPS_RouteGroup",
+        "target_uc_schema": "transportation_route_raw",
+        "target_file_path": "/Publix/Transportation/Route/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "RouteStop": {
+      "entity_name": "RouteStop",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.RouteStop",
+        "columns": [
+          "RouteStopID",
+          "RouteID",
+          "StopSequence",
+          "FacilityAlias",
+          "ShipmentCode",
+          "EstimatedArrival",
+          "EstimatedDeparture",
+          "PlannedArrival",
+          "PlannedDeparture",
+          "DeliveryType",
+          "BackhaulFlag",
+          "BackhaulTrailerId",
+          "WaitTimeMins",
+          "CleanOutFlag",
+          "TrailerSealNumber",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UserId"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT RouteStopID, RouteID, StopSequence, FacilityAlias, ShipmentCode, EstimatedArrival, EstimatedDeparture, PlannedArrival, PlannedDeparture, DeliveryType, BackhaulFlag, BackhaulTrailerId, WaitTimeMins, CleanOutFlag, TrailerSealNumber, CreatedDateTime, UpdatedDateTime, UserId FROM dbo.RouteStop WHERE 1=1",
+          "tst": "SELECT RouteStopID, RouteID, StopSequence, FacilityAlias, ShipmentCode, EstimatedArrival, EstimatedDeparture, PlannedArrival, PlannedDeparture, DeliveryType, BackhaulFlag, BackhaulTrailerId, WaitTimeMins, CleanOutFlag, TrailerSealNumber, CreatedDateTime, UpdatedDateTime, UserId FROM dbo.RouteStop WHERE 1=1",
+          "stg": "SELECT RouteStopID, RouteID, StopSequence, FacilityAlias, ShipmentCode, EstimatedArrival, EstimatedDeparture, PlannedArrival, PlannedDeparture, DeliveryType, BackhaulFlag, BackhaulTrailerId, WaitTimeMins, CleanOutFlag, TrailerSealNumber, CreatedDateTime, UpdatedDateTime, UserId FROM dbo.RouteStop WHERE 1=1",
+          "prd": "SELECT RouteStopID, RouteID, StopSequence, FacilityAlias, ShipmentCode, EstimatedArrival, EstimatedDeparture, PlannedArrival, PlannedDeparture, DeliveryType, BackhaulFlag, BackhaulTrailerId, WaitTimeMins, CleanOutFlag, TrailerSealNumber, CreatedDateTime, UpdatedDateTime, UserId FROM dbo.RouteStop WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_routestop",
+        "global_temp_view_name": "azuresql_extract_routestop",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_routestop",
+        "global_temp_view_name": "azuresql_transform_routestop",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": true,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "RouteStop"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "RouteStopID"
+        ],
+        "dedupe_key_columns": [
+          "RouteStopID"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": true,
+        "target_entity": "TDPS_RouteStop",
+        "target_uc_schema": "transportation_route_raw",
+        "target_file_path": "/Publix/Transportation/Route/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "RouteStopActivity": {
+      "entity_name": "RouteStopActivity",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.RouteStopActivity",
+        "columns": [
+          "RouteStopActivityID",
+          "RouteStopId",
+          "TransportationOrderID",
+          "TransportationOrderLineNumber",
+          "ActivityType",
+          "PlannedMinutes",
+          "EstimatedMinutes",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UserId"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT RouteStopActivityID, RouteStopId, TransportationOrderID, TransportationOrderLineNumber, ActivityType, PlannedMinutes, EstimatedMinutes, CreatedDateTime, UpdatedDateTime, UserId FROM dbo.RouteStopActivity WHERE 1=1",
+          "tst": "SELECT RouteStopActivityID, RouteStopId, TransportationOrderID, TransportationOrderLineNumber, ActivityType, PlannedMinutes, EstimatedMinutes, CreatedDateTime, UpdatedDateTime, UserId FROM dbo.RouteStopActivity WHERE 1=1",
+          "stg": "SELECT RouteStopActivityID, RouteStopId, TransportationOrderID, TransportationOrderLineNumber, ActivityType, PlannedMinutes, EstimatedMinutes, CreatedDateTime, UpdatedDateTime, UserId FROM dbo.RouteStopActivity WHERE 1=1",
+          "prd": "SELECT RouteStopActivityID, RouteStopId, TransportationOrderID, TransportationOrderLineNumber, ActivityType, PlannedMinutes, EstimatedMinutes, CreatedDateTime, UpdatedDateTime, UserId FROM dbo.RouteStopActivity WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_routestopactivity",
+        "global_temp_view_name": "azuresql_extract_routestopactivity",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_routestopactivity",
+        "global_temp_view_name": "azuresql_transform_routestopactivity",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": true,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "RouteStopActivity"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "RouteStopActivityID"
+        ],
+        "dedupe_key_columns": [
+          "RouteStopActivityID"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": true,
+        "target_entity": "TDPS_RouteStopActivity",
+        "target_uc_schema": "transportation_route_raw",
+        "target_file_path": "/Publix/Transportation/Route/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "ShippingAllocation": {
+      "entity_name": "ShippingAllocation",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.ShippingAllocation",
+        "columns": [
+          "ShippingAllocationID",
+          "RouteID",
+          "RouteGroupID",
+          "ShipmentNumber",
+          "BOLNumber",
+          "SealNumber",
+          "DoorNumber",
+          "TrailerNumber",
+          "GateOutDateTime",
+          "LoadingStartDateTime",
+          "LoadingEndDateTime",
+          "Status",
+          "LoadCloseReasonID",
+          "Notes",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UpdatedUserId"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT ShippingAllocationID, RouteID, RouteGroupID, ShipmentNumber, BOLNumber, SealNumber, DoorNumber, TrailerNumber, GateOutDateTime, LoadingStartDateTime, LoadingEndDateTime, Status, LoadCloseReasonID, Notes, CreatedDateTime, UpdatedDateTime, UpdatedUserId FROM dbo.ShippingAllocation WHERE 1=1",
+          "tst": "SELECT ShippingAllocationID, RouteID, RouteGroupID, ShipmentNumber, BOLNumber, SealNumber, DoorNumber, TrailerNumber, GateOutDateTime, LoadingStartDateTime, LoadingEndDateTime, Status, LoadCloseReasonID, Notes, CreatedDateTime, UpdatedDateTime, UpdatedUserId FROM dbo.ShippingAllocation WHERE 1=1",
+          "stg": "SELECT ShippingAllocationID, RouteID, RouteGroupID, ShipmentNumber, BOLNumber, SealNumber, DoorNumber, TrailerNumber, GateOutDateTime, LoadingStartDateTime, LoadingEndDateTime, Status, LoadCloseReasonID, Notes, CreatedDateTime, UpdatedDateTime, UpdatedUserId FROM dbo.ShippingAllocation WHERE 1=1",
+          "prd": "SELECT ShippingAllocationID, RouteID, RouteGroupID, ShipmentNumber, BOLNumber, SealNumber, DoorNumber, TrailerNumber, GateOutDateTime, LoadingStartDateTime, LoadingEndDateTime, Status, LoadCloseReasonID, Notes, CreatedDateTime, UpdatedDateTime, UpdatedUserId FROM dbo.ShippingAllocation WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_shippingallocation",
+        "global_temp_view_name": "azuresql_extract_shippingallocation",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_shippingallocation",
+        "global_temp_view_name": "azuresql_transform_shippingallocation",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": true,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "ShippingAllocation"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "ShippingAllocationID"
+        ],
+        "dedupe_key_columns": [
+          "ShippingAllocationID"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": true,
+        "target_entity": "TDPS_ShippingAllocation",
+        "target_uc_schema": "transportation_trip_raw",
+        "target_file_path": "/Publix/Transportation/Trip/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "TransportationOrder": {
+      "entity_name": "TransportationOrder",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.TransportationOrder",
+        "columns": [
+          "TransportationOrderID",
+          "PurchaseOrder",
+          "VendorName",
+          "VendorNumber",
+          "StoreName",
+          "PickupNumber",
+          "ProtectionLevel",
+          "SourceSystemID",
+          "SplitOrderIndicator",
+          "ProductCategory",
+          "WindowStartDateTime",
+          "WindowEndDateTime",
+          "FacilityAlias",
+          "SequenceNumber",
+          "BillDay",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UpdatedUserID"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT TransportationOrderID, PurchaseOrder, VendorName, VendorNumber, StoreName, PickupNumber, ProtectionLevel, SourceSystemID, SplitOrderIndicator, ProductCategory, WindowStartDateTime, WindowEndDateTime, FacilityAlias, SequenceNumber, BillDay, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.TransportationOrder WHERE 1=1",
+          "tst": "SELECT TransportationOrderID, PurchaseOrder, VendorName, VendorNumber, StoreName, PickupNumber, ProtectionLevel, SourceSystemID, SplitOrderIndicator, ProductCategory, WindowStartDateTime, WindowEndDateTime, FacilityAlias, SequenceNumber, BillDay, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.TransportationOrder WHERE 1=1",
+          "stg": "SELECT TransportationOrderID, PurchaseOrder, VendorName, VendorNumber, StoreName, PickupNumber, ProtectionLevel, SourceSystemID, SplitOrderIndicator, ProductCategory, WindowStartDateTime, WindowEndDateTime, FacilityAlias, SequenceNumber, BillDay, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.TransportationOrder WHERE 1=1",
+          "prd": "SELECT TransportationOrderID, PurchaseOrder, VendorName, VendorNumber, StoreName, PickupNumber, ProtectionLevel, SourceSystemID, SplitOrderIndicator, ProductCategory, WindowStartDateTime, WindowEndDateTime, FacilityAlias, SequenceNumber, BillDay, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.TransportationOrder WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_transportationorder",
+        "global_temp_view_name": "azuresql_extract_transportationorder",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_transportationorder",
+        "global_temp_view_name": "azuresql_transform_transportationorder",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": true,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "TransportationOrder"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "TransportationOrderID"
+        ],
+        "dedupe_key_columns": [
+          "TransportationOrderID"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": true,
+        "target_entity": "TDPS_TransportationOrder",
+        "target_uc_schema": "transportation_purchaseorders_raw",
+        "target_file_path": "/Publix/Transportation/PurchaseOrders/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "TransportationOrderLine": {
+      "entity_name": "TransportationOrderLine",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.TransportationOrderLine",
+        "columns": [
+          "TransportationOrderLineID",
+          "TransportationOrderID",
+          "LineNumber",
+          "ShipmentID",
+          "PurchaseOrderNumber",
+          "PurchaseOrderLineNumber",
+          "PurchaseOrderCreatedDate",
+          "DeliveryUnitType",
+          "UnitCount",
+          "Weight",
+          "Volume",
+          "CaseCount",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UpdatedUserID"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT TransportationOrderLineID, TransportationOrderID, LineNumber, ShipmentID, PurchaseOrderNumber, PurchaseOrderLineNumber, PurchaseOrderCreatedDate, DeliveryUnitType, UnitCount, Weight, Volume, CaseCount, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.TransportationOrderLine WHERE 1=1",
+          "tst": "SELECT TransportationOrderLineID, TransportationOrderID, LineNumber, ShipmentID, PurchaseOrderNumber, PurchaseOrderLineNumber, PurchaseOrderCreatedDate, DeliveryUnitType, UnitCount, Weight, Volume, CaseCount, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.TransportationOrderLine WHERE 1=1",
+          "stg": "SELECT TransportationOrderLineID, TransportationOrderID, LineNumber, ShipmentID, PurchaseOrderNumber, PurchaseOrderLineNumber, PurchaseOrderCreatedDate, DeliveryUnitType, UnitCount, Weight, Volume, CaseCount, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.TransportationOrderLine WHERE 1=1",
+          "prd": "SELECT TransportationOrderLineID, TransportationOrderID, LineNumber, ShipmentID, PurchaseOrderNumber, PurchaseOrderLineNumber, PurchaseOrderCreatedDate, DeliveryUnitType, UnitCount, Weight, Volume, CaseCount, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.TransportationOrderLine WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_transportationorderline",
+        "global_temp_view_name": "azuresql_extract_transportationorderline",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_transportationorderline",
+        "global_temp_view_name": "azuresql_transform_transportationorderline",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": true,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "TransportationOrderLine"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "TransportationOrderLineID"
+        ],
+        "dedupe_key_columns": [
+          "TransportationOrderLineID"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": true,
+        "target_entity": "TDPS_TransportationOrderLine",
+        "target_uc_schema": "transportation_purchaseorders_raw",
+        "target_file_path": "/Publix/Transportation/PurchaseOrders/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "Trip": {
+      "entity_name": "Trip",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.Trip",
+        "columns": [
+          "TripID",
+          "ParentTripID",
+          "RouteID",
+          "RouteGroupID",
+          "DispatchAlias",
+          "ShipmentCode",
+          "TripName",
+          "TripType",
+          "OriginFacilityAlias",
+          "DestinationFacilityAlias",
+          "TripStatus",
+          "PreviousTripStatus",
+          "ActualStartDateTime",
+          "ActualEndDateTime",
+          "ActualDistance",
+          "ActualPay",
+          "PaidHours",
+          "TractorID",
+          "TrailerID",
+          "NoDelays",
+          "DriverAssignmentID",
+          "CarrierCode",
+          "OverTheRoadIndicator",
+          "PayConcludedDateTime",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UpdatedUserID"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT TripID, ParentTripID, RouteID, RouteGroupID, DispatchAlias, ShipmentCode, TripName, TripType, OriginFacilityAlias, DestinationFacilityAlias, TripStatus, PreviousTripStatus, ActualStartDateTime, ActualEndDateTime, ActualDistance, ActualPay, PaidHours, TractorID, TrailerID, NoDelays, DriverAssignmentID, CarrierCode, OverTheRoadIndicator, PayConcludedDateTime, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.Trip WHERE 1=1",
+          "tst": "SELECT TripID, ParentTripID, RouteID, RouteGroupID, DispatchAlias, ShipmentCode, TripName, TripType, OriginFacilityAlias, DestinationFacilityAlias, TripStatus, PreviousTripStatus, ActualStartDateTime, ActualEndDateTime, ActualDistance, ActualPay, PaidHours, TractorID, TrailerID, NoDelays, DriverAssignmentID, CarrierCode, OverTheRoadIndicator, PayConcludedDateTime, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.Trip WHERE 1=1",
+          "stg": "SELECT TripID, ParentTripID, RouteID, RouteGroupID, DispatchAlias, ShipmentCode, TripName, TripType, OriginFacilityAlias, DestinationFacilityAlias, TripStatus, PreviousTripStatus, ActualStartDateTime, ActualEndDateTime, ActualDistance, ActualPay, PaidHours, TractorID, TrailerID, NoDelays, DriverAssignmentID, CarrierCode, OverTheRoadIndicator, PayConcludedDateTime, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.Trip WHERE 1=1",
+          "prd": "SELECT TripID, ParentTripID, RouteID, RouteGroupID, DispatchAlias, ShipmentCode, TripName, TripType, OriginFacilityAlias, DestinationFacilityAlias, TripStatus, PreviousTripStatus, ActualStartDateTime, ActualEndDateTime, ActualDistance, ActualPay, PaidHours, TractorID, TrailerID, NoDelays, DriverAssignmentID, CarrierCode, OverTheRoadIndicator, PayConcludedDateTime, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.Trip WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_trip",
+        "global_temp_view_name": "azuresql_extract_trip",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_trip",
+        "global_temp_view_name": "azuresql_transform_trip",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": true,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "Trip"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "TripID"
+        ],
+        "dedupe_key_columns": [
+          "TripID"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": true,
+        "target_entity": "TDPS_Trip",
+        "target_uc_schema": "transportation_trip_raw",
+        "target_file_path": "/Publix/Transportation/Trip/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "TripActivity": {
+      "entity_name": "TripActivity",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.TripActivity",
+        "columns": [
+          "TripActivityID",
+          "TripID",
+          "ActivityType",
+          "BeginDateTime",
+          "EndDateTime",
+          "Duration",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UpdatedUserID"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT TripActivityID, TripID, ActivityType, BeginDateTime, EndDateTime, Duration, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.TripActivity WHERE 1=1",
+          "tst": "SELECT TripActivityID, TripID, ActivityType, BeginDateTime, EndDateTime, Duration, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.TripActivity WHERE 1=1",
+          "stg": "SELECT TripActivityID, TripID, ActivityType, BeginDateTime, EndDateTime, Duration, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.TripActivity WHERE 1=1",
+          "prd": "SELECT TripActivityID, TripID, ActivityType, BeginDateTime, EndDateTime, Duration, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.TripActivity WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_tripactivity",
+        "global_temp_view_name": "azuresql_extract_tripactivity",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_tripactivity",
+        "global_temp_view_name": "azuresql_transform_tripactivity",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": true,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "TripActivity"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "TripActivityID"
+        ],
+        "dedupe_key_columns": [
+          "TripActivityID"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": true,
+        "target_entity": "TDPS_TripActivity",
+        "target_uc_schema": "transportation_trip_raw",
+        "target_file_path": "/Publix/Transportation/Trip/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "TripStop": {
+      "entity_name": "TripStop",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.TripStop",
+        "columns": [
+          "TripStopID",
+          "TripID",
+          "RouteStopID",
+          "SequenceNumber",
+          "FacilityAlias",
+          "ArrivalDateTime",
+          "DepartureDateTime",
+          "ReceivingType",
+          "CalculatedMileage",
+          "CalculatedDriveMinutes",
+          "StandardAppliedUtc",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UpdatedUserID"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT TripStopID, TripID, RouteStopID, SequenceNumber, FacilityAlias, ArrivalDateTime, DepartureDateTime, ReceivingType, CalculatedMileage, CalculatedDriveMinutes, StandardAppliedUtc, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.TripStop WHERE 1=1",
+          "tst": "SELECT TripStopID, TripID, RouteStopID, SequenceNumber, FacilityAlias, ArrivalDateTime, DepartureDateTime, ReceivingType, CalculatedMileage, CalculatedDriveMinutes, StandardAppliedUtc, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.TripStop WHERE 1=1",
+          "stg": "SELECT TripStopID, TripID, RouteStopID, SequenceNumber, FacilityAlias, ArrivalDateTime, DepartureDateTime, ReceivingType, CalculatedMileage, CalculatedDriveMinutes, StandardAppliedUtc, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.TripStop WHERE 1=1",
+          "prd": "SELECT TripStopID, TripID, RouteStopID, SequenceNumber, FacilityAlias, ArrivalDateTime, DepartureDateTime, ReceivingType, CalculatedMileage, CalculatedDriveMinutes, StandardAppliedUtc, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.TripStop WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_tripstop",
+        "global_temp_view_name": "azuresql_extract_tripstop",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_tripstop",
+        "global_temp_view_name": "azuresql_transform_tripstop",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": true,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "TripStop"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "TripStopID"
+        ],
+        "dedupe_key_columns": [
+          "TripStopID"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": true,
+        "target_entity": "TDPS_TripStop",
+        "target_uc_schema": "transportation_trip_raw",
+        "target_file_path": "/Publix/Transportation/Trip/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "TripStopActivity": {
+      "entity_name": "TripStopActivity",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.TripStopActivity",
+        "columns": [
+          "TripStopActivityID",
+          "TripStopID",
+          "ActivityType",
+          "BeginDateTime",
+          "EndDateTime",
+          "Duration",
+          "Quantity",
+          "DeliveryUnitType",
+          "ProductCategory",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UpdatedUserID"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT TripStopActivityID, TripStopID, ActivityType, BeginDateTime, EndDateTime, Duration, Quantity, DeliveryUnitType, ProductCategory, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.TripStopActivity WHERE 1=1",
+          "tst": "SELECT TripStopActivityID, TripStopID, ActivityType, BeginDateTime, EndDateTime, Duration, Quantity, DeliveryUnitType, ProductCategory, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.TripStopActivity WHERE 1=1",
+          "stg": "SELECT TripStopActivityID, TripStopID, ActivityType, BeginDateTime, EndDateTime, Duration, Quantity, DeliveryUnitType, ProductCategory, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.TripStopActivity WHERE 1=1",
+          "prd": "SELECT TripStopActivityID, TripStopID, ActivityType, BeginDateTime, EndDateTime, Duration, Quantity, DeliveryUnitType, ProductCategory, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.TripStopActivity WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_tripstopactivity",
+        "global_temp_view_name": "azuresql_extract_tripstopactivity",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_tripstopactivity",
+        "global_temp_view_name": "azuresql_transform_tripstopactivity",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": true,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "TripStopActivity"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "TripStopActivityID"
+        ],
+        "dedupe_key_columns": [
+          "TripStopActivityID"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": true,
+        "target_entity": "TDPS_TripStopActivity",
+        "target_uc_schema": "transportation_trip_raw",
+        "target_file_path": "/Publix/Transportation/Trip/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "TripStopDelay": {
+      "entity_name": "TripStopDelay",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.TripStopDelay",
+        "columns": [
+          "TripStopDelayID",
+          "TripStopID",
+          "DelayType",
+          "Duration",
+          "BeginDateTime",
+          "EndDateTime",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UserID"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT TripStopDelayID, TripStopID, DelayType, Duration, BeginDateTime, EndDateTime, CreatedDateTime, UpdatedDateTime, UserID FROM dbo.TripStopDelay WHERE 1=1",
+          "tst": "SELECT TripStopDelayID, TripStopID, DelayType, Duration, BeginDateTime, EndDateTime, CreatedDateTime, UpdatedDateTime, UserID FROM dbo.TripStopDelay WHERE 1=1",
+          "stg": "SELECT TripStopDelayID, TripStopID, DelayType, Duration, BeginDateTime, EndDateTime, CreatedDateTime, UpdatedDateTime, UserID FROM dbo.TripStopDelay WHERE 1=1",
+          "prd": "SELECT TripStopDelayID, TripStopID, DelayType, Duration, BeginDateTime, EndDateTime, CreatedDateTime, UpdatedDateTime, UserID FROM dbo.TripStopDelay WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_tripstopdelay",
+        "global_temp_view_name": "azuresql_extract_tripstopdelay",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_tripstopdelay",
+        "global_temp_view_name": "azuresql_transform_tripstopdelay",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": true,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "TripStopDelay"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "TripStopDelayID"
+        ],
+        "dedupe_key_columns": [
+          "TripStopDelayID"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": true,
+        "target_entity": "TDPS_TripStopDelay",
+        "target_uc_schema": "transportation_trip_raw",
+        "target_file_path": "/Publix/Transportation/Trip/Raw/",
         "target_file_format": "Delta",
         "target_datalake_by_env": {
           "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",

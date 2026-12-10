@@ -46,8 +46,19 @@ class ConfigLoadingTests(unittest.TestCase):
 
         self.assertEqual(hourly["time_grain"], "HOURLY")
         self.assertEqual(daily["time_grain"], "DAILY")
-        self.assertEqual(set(hourly["entities"]), {"DispatchNonDrivingStandard"})
-        self.assertEqual(set(daily["entities"]), {"DispatchActivityStandard"})
+        self.assertEqual(set(hourly["entities"]), {
+            "DispatchGateFacility", "DispatchNonDrivingStandard", "DriverAssignment",
+            "DriverShiftActivity", "FacilityTransit", "Route", "RouteGroup", "RouteStop",
+            "RouteStopActivity", "ShippingAllocation", "TransportationOrder",
+            "TransportationOrderLine", "Trip", "TripActivity", "TripStop", "TripStopActivity",
+            "TripStopDelay",
+        })
+        self.assertEqual(set(daily["entities"]), {
+            "DelayType", "Dispatch", "DispatchActivityStandard", "Driver", "DrivingStandard",
+            "DrivingStandardAdjustmentGroup", "DrivingStandardAdjustmentRoute", "Facility",
+            "FacilityOrgUnitXref", "FacilityProductCategoryReceivingType", "ProductCategory",
+            "ProductCategoryDeliveryUnitType", "WarehouseNonDrivingStandard",
+        })
         self.assertEqual(stub["authentication"]["mode"], "service_principal")
         self.assertEqual(stub["authentication"]["secret_key"], "database-sp-sec")
         self.assertIn("connection", stub)
@@ -71,28 +82,51 @@ class ConfigLoadingTests(unittest.TestCase):
             self.assertTrue(entity["incremental"]["enabled"])
             self.assertEqual(entity["incremental"]["watermark_column"], "UpdatedDateTime")
             self.assertTrue(entity["target"]["raw_merge_on_primary_key"])
-            self.assertEqual(entity["target"]["dedupe_order_columns"], ["UpdatedDateTime", "CreatedDateTime"])
-            self.assertEqual(entity["target"]["primary_key_columns"], ["DispatchAlias"])
+            self.assertTrue(entity["target"]["primary_key_columns"])
+            self.assertTrue(entity["target"]["dedupe_order_columns"])
+            # Prefer standard watermark ordering when those columns exist
+            cols = set(entity["schema"]["columns"])
+            if {"UpdatedDateTime", "CreatedDateTime"} <= cols:
+                self.assertEqual(
+                    entity["target"]["dedupe_order_columns"],
+                    ["UpdatedDateTime", "CreatedDateTime"],
+                )
 
     def test_daily_full_load_flags(self):
         daily = json.loads((CONFIGS / "azure_sql_extract_daily.json").read_text())
         for entity in daily["entities"].values():
             self.assertFalse(entity["incremental"]["enabled"])
             self.assertFalse(entity["target"]["raw_merge_on_primary_key"])
-            self.assertEqual(entity["target"]["primary_key_columns"], ["DispatchAlias"])
+            self.assertTrue(entity["target"]["primary_key_columns"])
 
     def test_schema_derived_from_source_queries(self):
         hourly = json.loads((CONFIGS / "azure_sql_extract_hourly.json").read_text())
         daily = json.loads((CONFIGS / "azure_sql_extract_daily.json").read_text())
-        config_utils = _load_module("azure_sql_etl_config_utils_schema", UTILS / "config_utils.py")
-        for entity in list(hourly["entities"].values()) + list(daily["entities"].values()):
+        config_utils_path = UTILS / "config_utils.py"
+        if not config_utils_path.exists():
+            config_utils_path = UTILS / "config_utils.ipynb"
+        config_utils = _load_module("azure_sql_etl_config_utils_schema", config_utils_path)
+        for name, entity in list(hourly["entities"].items()) + list(daily["entities"].items()):
             validated = config_utils.validate_entity_schema(entity)
-            self.assertTrue(validated["schema_columns"])
-            self.assertEqual(validated["schema_columns"], validated["query_columns"])
-            self.assertIn("DispatchAlias", validated["schema_columns"])
-            self.assertEqual(validated["primary_key_columns"], ["DispatchAlias"])
+            self.assertTrue(validated["schema_columns"], msg=name)
+            self.assertEqual(validated["schema_columns"], validated["query_columns"], msg=name)
+            self.assertTrue(validated["primary_key_columns"], msg=name)
+            self.assertEqual(
+                validated["primary_key_columns"],
+                entity["target"]["primary_key_columns"],
+                msg=name,
+            )
             query = next(iter(entity["extract"]["query_by_env"].values())).upper()
             self.assertNotRegex(query, r"\bTOP\s*\(")
+        # Seed entities still carry DispatchAlias
+        self.assertIn(
+            "DispatchAlias",
+            daily["entities"]["DispatchActivityStandard"]["schema"]["columns"],
+        )
+        self.assertIn(
+            "DispatchAlias",
+            hourly["entities"]["DispatchNonDrivingStandard"]["schema"]["columns"],
+        )
 
     def test_unity_catalog_conventions_preserved(self):
         hourly = json.loads((CONFIGS / "azure_sql_extract_hourly.json").read_text())
@@ -121,7 +155,9 @@ class HelperLogicTests(unittest.TestCase):
         hourly = json.loads((CONFIGS / "azure_sql_extract_hourly.json").read_text())
         entities = self.config_utils.get_entity_configs(hourly, exclude_dependency_only=True)
         names = [name for name, _ in entities]
-        self.assertEqual(names, ["DispatchNonDrivingStandard"])
+        self.assertEqual(set(names), set(hourly["entities"]))
+        # default_entity_name is resolved first
+        self.assertEqual(names[0], hourly["default_entity_name"])
 
     def test_incremental_query_uses_datetime2(self):
         query = self.config_utils.build_incremental_extract_query(
