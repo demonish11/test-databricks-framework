@@ -108,7 +108,7 @@ def does_table_exist(table_fqn):
 
 
 def ensure_schema(catalog_schema):
-    # Create catalog.schema when missing (requires CREATE SCHEMA on the catalog).
+    # Create catalog.schema when missing (workspace catalogs like cutddbwsmndt01 allow this).
     parts = str(catalog_schema).strip().split(".", 1)
     if len(parts) != 2 or not parts[0] or not parts[1]:
         raise ValueError(f"Expected 'catalog.schema', got: {catalog_schema!r}")
