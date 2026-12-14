@@ -2,6 +2,195 @@
   "default_entity_name": "DispatchNonDrivingStandard",
   "time_grain": "HOURLY",
   "entities": {
+    "AuditDrivingStandardAdjustmentGroup": {
+      "entity_name": "AuditDrivingStandardAdjustmentGroup",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.AuditDrivingStandardAdjustmentGroup",
+        "columns": [
+          "AuditID",
+          "AuditAction",
+          "AuditDateTime",
+          "AuditUserID",
+          "DrivingStandardGroupID",
+          "DispatchAlias",
+          "GroupName",
+          "AdjustmentMinutes",
+          "EffectiveStartDate",
+          "EffectiveEndDate"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT AuditID, AuditAction, AuditDateTime, AuditUserID, DrivingStandardGroupID, DispatchAlias, GroupName, AdjustmentMinutes, EffectiveStartDate, EffectiveEndDate FROM dbo.AuditDrivingStandardAdjustmentGroup WHERE 1=1",
+          "tst": "SELECT AuditID, AuditAction, AuditDateTime, AuditUserID, DrivingStandardGroupID, DispatchAlias, GroupName, AdjustmentMinutes, EffectiveStartDate, EffectiveEndDate FROM dbo.AuditDrivingStandardAdjustmentGroup WHERE 1=1",
+          "stg": "SELECT AuditID, AuditAction, AuditDateTime, AuditUserID, DrivingStandardGroupID, DispatchAlias, GroupName, AdjustmentMinutes, EffectiveStartDate, EffectiveEndDate FROM dbo.AuditDrivingStandardAdjustmentGroup WHERE 1=1",
+          "prd": "SELECT AuditID, AuditAction, AuditDateTime, AuditUserID, DrivingStandardGroupID, DispatchAlias, GroupName, AdjustmentMinutes, EffectiveStartDate, EffectiveEndDate FROM dbo.AuditDrivingStandardAdjustmentGroup WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_auditdrivingstandardadjustmentgroup",
+        "global_temp_view_name": "azuresql_extract_auditdrivingstandardadjustmentgroup",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_auditdrivingstandardadjustmentgroup",
+        "global_temp_view_name": "azuresql_transform_auditdrivingstandardadjustmentgroup",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": true,
+        "watermark_column": "AuditDateTime",
+        "uc_watermark_column": "AuditDateTime",
+        "loadtracker_entity_name": "AuditDrivingStandardAdjustmentGroup"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "AuditID"
+        ],
+        "dedupe_key_columns": [
+          "AuditID"
+        ],
+        "dedupe_order_columns": [
+          "AuditDateTime"
+        ],
+        "raw_merge_on_primary_key": true,
+        "target_entity": "TDPS_AuditDrivingStandardAdjustmentGroup",
+        "target_uc_schema": "transportation_trip_raw",
+        "target_file_path": "/Publix/Transportation/Trip/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "AuditDrivingStandardAdjustmentRoute": {
+      "entity_name": "AuditDrivingStandardAdjustmentRoute",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.AuditDrivingStandardAdjustmentRoute",
+        "columns": [
+          "AuditID",
+          "AuditAction",
+          "AuditDateTime",
+          "AuditUserID",
+          "DrivingStandardGroupID",
+          "OriginFacilityAlias",
+          "DestinationFacilityAlias"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT AuditID, AuditAction, AuditDateTime, AuditUserID, DrivingStandardGroupID, OriginFacilityAlias, DestinationFacilityAlias FROM dbo.AuditDrivingStandardAdjustmentRoute WHERE 1=1",
+          "tst": "SELECT AuditID, AuditAction, AuditDateTime, AuditUserID, DrivingStandardGroupID, OriginFacilityAlias, DestinationFacilityAlias FROM dbo.AuditDrivingStandardAdjustmentRoute WHERE 1=1",
+          "stg": "SELECT AuditID, AuditAction, AuditDateTime, AuditUserID, DrivingStandardGroupID, OriginFacilityAlias, DestinationFacilityAlias FROM dbo.AuditDrivingStandardAdjustmentRoute WHERE 1=1",
+          "prd": "SELECT AuditID, AuditAction, AuditDateTime, AuditUserID, DrivingStandardGroupID, OriginFacilityAlias, DestinationFacilityAlias FROM dbo.AuditDrivingStandardAdjustmentRoute WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_auditdrivingstandardadjustmentroute",
+        "global_temp_view_name": "azuresql_extract_auditdrivingstandardadjustmentroute",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_auditdrivingstandardadjustmentroute",
+        "global_temp_view_name": "azuresql_transform_auditdrivingstandardadjustmentroute",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": true,
+        "watermark_column": "AuditDateTime",
+        "uc_watermark_column": "AuditDateTime",
+        "loadtracker_entity_name": "AuditDrivingStandardAdjustmentRoute"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "AuditID"
+        ],
+        "dedupe_key_columns": [
+          "AuditID"
+        ],
+        "dedupe_order_columns": [
+          "AuditDateTime"
+        ],
+        "raw_merge_on_primary_key": true,
+        "target_entity": "TDPS_AuditDrivingStandardAdjustmentRoute",
+        "target_uc_schema": "transportation_trip_raw",
+        "target_file_path": "/Publix/Transportation/Trip/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
     "DispatchGateFacility": {
       "entity_name": "DispatchGateFacility",
       "jdbc": {

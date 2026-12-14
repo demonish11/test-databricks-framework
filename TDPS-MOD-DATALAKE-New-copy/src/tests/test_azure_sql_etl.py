@@ -47,6 +47,7 @@ class ConfigLoadingTests(unittest.TestCase):
         self.assertEqual(hourly["time_grain"], "HOURLY")
         self.assertEqual(daily["time_grain"], "DAILY")
         self.assertEqual(set(hourly["entities"]), {
+            "AuditDrivingStandardAdjustmentGroup", "AuditDrivingStandardAdjustmentRoute",
             "DispatchGateFacility", "DispatchNonDrivingStandard", "DriverAssignment",
             "DriverShiftActivity", "FacilityTransit", "Route", "RouteGroup", "RouteStop",
             "RouteStopActivity", "ShippingAllocation", "TransportationOrder",
@@ -54,10 +55,14 @@ class ConfigLoadingTests(unittest.TestCase):
             "TripStopDelay",
         })
         self.assertEqual(set(daily["entities"]), {
-            "DelayType", "Dispatch", "DispatchActivityStandard", "Driver", "DrivingStandard",
+            "ADGroup", "CapsExport", "DelayType", "DeliveryUnitType", "Dispatch",
+            "DispatchActivityStandard", "Division", "Driver", "DrivingStandard",
             "DrivingStandardAdjustmentGroup", "DrivingStandardAdjustmentRoute", "Facility",
-            "FacilityOrgUnitXref", "FacilityProductCategoryReceivingType", "ProductCategory",
-            "ProductCategoryDeliveryUnitType", "WarehouseNonDrivingStandard",
+            "FacilityOrgUnitXref", "FacilityProductCategoryReceivingType", "Gate",
+            "LoadCloseReason", "Permissions", "ProductCategory",
+            "ProductCategoryDeliveryUnitType", "ReceivingType", "ReleaseReason",
+            "ScheduleDetails", "ScheduleType", "SiteOverrideStandard", "UiFunctions",
+            "Vehicle", "WarehouseNonDrivingStandard",
         })
         self.assertEqual(stub["authentication"]["mode"], "service_principal")
         self.assertEqual(stub["authentication"]["secret_key"], "database-sp-sec")
@@ -78,18 +83,21 @@ class ConfigLoadingTests(unittest.TestCase):
 
     def test_hourly_incremental_and_merge_flags(self):
         hourly = json.loads((CONFIGS / "azure_sql_extract_hourly.json").read_text())
-        for entity in hourly["entities"].values():
-            self.assertTrue(entity["incremental"]["enabled"])
-            self.assertEqual(entity["incremental"]["watermark_column"], "UpdatedDateTime")
-            self.assertTrue(entity["target"]["raw_merge_on_primary_key"])
-            self.assertTrue(entity["target"]["primary_key_columns"])
-            self.assertTrue(entity["target"]["dedupe_order_columns"])
-            # Prefer standard watermark ordering when those columns exist
+        for name, entity in hourly["entities"].items():
+            self.assertTrue(entity["incremental"]["enabled"], msg=name)
             cols = set(entity["schema"]["columns"])
+            watermark = entity["incremental"]["watermark_column"]
+            self.assertIn(watermark, cols, msg=name)
+            if "UpdatedDateTime" in cols:
+                self.assertEqual(watermark, "UpdatedDateTime", msg=name)
+            self.assertTrue(entity["target"]["raw_merge_on_primary_key"], msg=name)
+            self.assertTrue(entity["target"]["primary_key_columns"], msg=name)
+            self.assertTrue(entity["target"]["dedupe_order_columns"], msg=name)
             if {"UpdatedDateTime", "CreatedDateTime"} <= cols:
                 self.assertEqual(
                     entity["target"]["dedupe_order_columns"],
                     ["UpdatedDateTime", "CreatedDateTime"],
+                    msg=name,
                 )
 
     def test_daily_full_load_flags(self):

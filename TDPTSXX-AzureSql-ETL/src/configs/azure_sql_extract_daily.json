@@ -2,6 +2,197 @@
   "default_entity_name": "DispatchActivityStandard",
   "time_grain": "DAILY",
   "entities": {
+    "ADGroup": {
+      "entity_name": "ADGroup",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.ADGroup",
+        "columns": [
+          "AdGroupID",
+          "AdGroupName",
+          "IsActive",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UpdatedUserID"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT AdGroupID, AdGroupName, IsActive, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.ADGroup WHERE 1=1",
+          "tst": "SELECT AdGroupID, AdGroupName, IsActive, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.ADGroup WHERE 1=1",
+          "stg": "SELECT AdGroupID, AdGroupName, IsActive, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.ADGroup WHERE 1=1",
+          "prd": "SELECT AdGroupID, AdGroupName, IsActive, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.ADGroup WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_adgroup",
+        "global_temp_view_name": "azuresql_extract_adgroup",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_adgroup",
+        "global_temp_view_name": "azuresql_transform_adgroup",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": false,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "ADGroup"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "AdGroupID"
+        ],
+        "dedupe_key_columns": [
+          "AdGroupID"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": false,
+        "target_entity": "TDPS_ADGroup",
+        "target_uc_schema": "transportation_dispatchsite_raw",
+        "target_file_path": "/Publix/Transportation/DispatchSite/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "CapsExport": {
+      "entity_name": "CapsExport",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.CapsExport",
+        "columns": [
+          "ExportLogID",
+          "DispatchAlias",
+          "WeekEndDate",
+          "Status",
+          "DriverCount",
+          "TripCount",
+          "TotalPayMinutes",
+          "TopDriverMinutes",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UpdatedUserID"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT ExportLogID, DispatchAlias, WeekEndDate, Status, DriverCount, TripCount, TotalPayMinutes, TopDriverMinutes, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.CapsExport WHERE 1=1",
+          "tst": "SELECT ExportLogID, DispatchAlias, WeekEndDate, Status, DriverCount, TripCount, TotalPayMinutes, TopDriverMinutes, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.CapsExport WHERE 1=1",
+          "stg": "SELECT ExportLogID, DispatchAlias, WeekEndDate, Status, DriverCount, TripCount, TotalPayMinutes, TopDriverMinutes, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.CapsExport WHERE 1=1",
+          "prd": "SELECT ExportLogID, DispatchAlias, WeekEndDate, Status, DriverCount, TripCount, TotalPayMinutes, TopDriverMinutes, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.CapsExport WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_capsexport",
+        "global_temp_view_name": "azuresql_extract_capsexport",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_capsexport",
+        "global_temp_view_name": "azuresql_transform_capsexport",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": false,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "CapsExport"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "ExportLogID"
+        ],
+        "dedupe_key_columns": [
+          "ExportLogID"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": false,
+        "target_entity": "TDPS_CapsExport",
+        "target_uc_schema": "transportation_dispatchsite_raw",
+        "target_file_path": "/Publix/Transportation/DispatchSite/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
     "DelayType": {
       "entity_name": "DelayType",
       "jdbc": {
@@ -70,6 +261,99 @@
         "target_entity": "TDPS_DelayType",
         "target_uc_schema": "transportation_trip_raw",
         "target_file_path": "/Publix/Transportation/Trip/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "DeliveryUnitType": {
+      "entity_name": "DeliveryUnitType",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.DeliveryUnitType",
+        "columns": [
+          "DeliveryUnitTypeID",
+          "DeliveryUnitDescription",
+          "PluralDescription",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UpdatedUserID"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT DeliveryUnitTypeID, DeliveryUnitDescription, PluralDescription, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.DeliveryUnitType WHERE 1=1",
+          "tst": "SELECT DeliveryUnitTypeID, DeliveryUnitDescription, PluralDescription, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.DeliveryUnitType WHERE 1=1",
+          "stg": "SELECT DeliveryUnitTypeID, DeliveryUnitDescription, PluralDescription, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.DeliveryUnitType WHERE 1=1",
+          "prd": "SELECT DeliveryUnitTypeID, DeliveryUnitDescription, PluralDescription, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.DeliveryUnitType WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_deliveryunittype",
+        "global_temp_view_name": "azuresql_extract_deliveryunittype",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_deliveryunittype",
+        "global_temp_view_name": "azuresql_transform_deliveryunittype",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": false,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "DeliveryUnitType"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "DeliveryUnitTypeID"
+        ],
+        "dedupe_key_columns": [
+          "DeliveryUnitTypeID"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": false,
+        "target_entity": "TDPS_DeliveryUnitType",
+        "target_uc_schema": "transportation_productcategory_raw",
+        "target_file_path": "/Publix/Transportation/ProductCategory/Raw/",
         "target_file_format": "Delta",
         "target_datalake_by_env": {
           "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
@@ -269,6 +553,98 @@
         ],
         "raw_merge_on_primary_key": false,
         "target_entity": "TDPS_DispatchActivityStandard",
+        "target_uc_schema": "transportation_dispatchsite_raw",
+        "target_file_path": "/Publix/Transportation/DispatchSite/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "Division": {
+      "entity_name": "Division",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.Division",
+        "columns": [
+          "DivisionID",
+          "DivisionName",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UpdatedUserID"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT DivisionID, DivisionName, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.Division WHERE 1=1",
+          "tst": "SELECT DivisionID, DivisionName, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.Division WHERE 1=1",
+          "stg": "SELECT DivisionID, DivisionName, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.Division WHERE 1=1",
+          "prd": "SELECT DivisionID, DivisionName, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.Division WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_division",
+        "global_temp_view_name": "azuresql_extract_division",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_division",
+        "global_temp_view_name": "azuresql_transform_division",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": false,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "Division"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "DivisionID"
+        ],
+        "dedupe_key_columns": [
+          "DivisionID"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": false,
+        "target_entity": "TDPS_Division",
         "target_uc_schema": "transportation_dispatchsite_raw",
         "target_file_path": "/Publix/Transportation/DispatchSite/Raw/",
         "target_file_format": "Delta",
@@ -991,6 +1367,289 @@
         }
       }
     },
+    "Gate": {
+      "entity_name": "Gate",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.Gate",
+        "columns": [
+          "GateID",
+          "GateName",
+          "IsActive"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT GateID, GateName, IsActive FROM dbo.Gate WHERE 1=1",
+          "tst": "SELECT GateID, GateName, IsActive FROM dbo.Gate WHERE 1=1",
+          "stg": "SELECT GateID, GateName, IsActive FROM dbo.Gate WHERE 1=1",
+          "prd": "SELECT GateID, GateName, IsActive FROM dbo.Gate WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_gate",
+        "global_temp_view_name": "azuresql_extract_gate",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_gate",
+        "global_temp_view_name": "azuresql_transform_gate",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": false,
+        "watermark_column": "IsActive",
+        "uc_watermark_column": "IsActive",
+        "loadtracker_entity_name": "Gate"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "GateID"
+        ],
+        "dedupe_key_columns": [
+          "GateID"
+        ],
+        "dedupe_order_columns": [
+          "GateID"
+        ],
+        "raw_merge_on_primary_key": false,
+        "target_entity": "TDPS_Gate",
+        "target_uc_schema": "transportation_dispatchsite_raw",
+        "target_file_path": "/Publix/Transportation/DispatchSite/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "LoadCloseReason": {
+      "entity_name": "LoadCloseReason",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.LoadCloseReason",
+        "columns": [
+          "ReasonCode",
+          "ReasonDescription",
+          "ActiveStatusCode",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UpdatedUserID"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT ReasonCode, ReasonDescription, ActiveStatusCode, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.LoadCloseReason WHERE 1=1",
+          "tst": "SELECT ReasonCode, ReasonDescription, ActiveStatusCode, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.LoadCloseReason WHERE 1=1",
+          "stg": "SELECT ReasonCode, ReasonDescription, ActiveStatusCode, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.LoadCloseReason WHERE 1=1",
+          "prd": "SELECT ReasonCode, ReasonDescription, ActiveStatusCode, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.LoadCloseReason WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_loadclosereason",
+        "global_temp_view_name": "azuresql_extract_loadclosereason",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_loadclosereason",
+        "global_temp_view_name": "azuresql_transform_loadclosereason",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": false,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "LoadCloseReason"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "ReasonCode"
+        ],
+        "dedupe_key_columns": [
+          "ReasonCode"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": false,
+        "target_entity": "TDPS_LoadCloseReason",
+        "target_uc_schema": "transportation_trip_raw",
+        "target_file_path": "/Publix/Transportation/Trip/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "Permissions": {
+      "entity_name": "Permissions",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.Permissions",
+        "columns": [
+          "PermissionID",
+          "DispatchAlias",
+          "AdGroupID",
+          "UiFunctionID",
+          "AllowRead",
+          "AllowCreate",
+          "AllowUpdate",
+          "AllowDelete",
+          "AllowPrint",
+          "ElevatedAccess",
+          "Active",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UpdatedUserID"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT PermissionID, DispatchAlias, AdGroupID, UiFunctionID, AllowRead, AllowCreate, AllowUpdate, AllowDelete, AllowPrint, ElevatedAccess, Active, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.Permissions WHERE 1=1",
+          "tst": "SELECT PermissionID, DispatchAlias, AdGroupID, UiFunctionID, AllowRead, AllowCreate, AllowUpdate, AllowDelete, AllowPrint, ElevatedAccess, Active, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.Permissions WHERE 1=1",
+          "stg": "SELECT PermissionID, DispatchAlias, AdGroupID, UiFunctionID, AllowRead, AllowCreate, AllowUpdate, AllowDelete, AllowPrint, ElevatedAccess, Active, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.Permissions WHERE 1=1",
+          "prd": "SELECT PermissionID, DispatchAlias, AdGroupID, UiFunctionID, AllowRead, AllowCreate, AllowUpdate, AllowDelete, AllowPrint, ElevatedAccess, Active, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.Permissions WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_permissions",
+        "global_temp_view_name": "azuresql_extract_permissions",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_permissions",
+        "global_temp_view_name": "azuresql_transform_permissions",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": false,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "Permissions"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "PermissionID"
+        ],
+        "dedupe_key_columns": [
+          "PermissionID"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": false,
+        "target_entity": "TDPS_Permissions",
+        "target_uc_schema": "transportation_dispatchsite_raw",
+        "target_file_path": "/Publix/Transportation/DispatchSite/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
     "ProductCategory": {
       "entity_name": "ProductCategory",
       "jdbc": {
@@ -1155,6 +1814,659 @@
         "target_entity": "TDPS_ProductCategoryDeliveryUnitType",
         "target_uc_schema": "transportation_productcategory_raw",
         "target_file_path": "/Publix/Transportation/ProductCategory/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "ReceivingType": {
+      "entity_name": "ReceivingType",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.ReceivingType",
+        "columns": [
+          "ReceivingTypeID",
+          "ReceivingTypeDescription",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UpdatedUserID"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT ReceivingTypeID, ReceivingTypeDescription, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.ReceivingType WHERE 1=1",
+          "tst": "SELECT ReceivingTypeID, ReceivingTypeDescription, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.ReceivingType WHERE 1=1",
+          "stg": "SELECT ReceivingTypeID, ReceivingTypeDescription, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.ReceivingType WHERE 1=1",
+          "prd": "SELECT ReceivingTypeID, ReceivingTypeDescription, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.ReceivingType WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_receivingtype",
+        "global_temp_view_name": "azuresql_extract_receivingtype",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_receivingtype",
+        "global_temp_view_name": "azuresql_transform_receivingtype",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": false,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "ReceivingType"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "ReceivingTypeID"
+        ],
+        "dedupe_key_columns": [
+          "ReceivingTypeID"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": false,
+        "target_entity": "TDPS_ReceivingType",
+        "target_uc_schema": "transportation_productcategory_raw",
+        "target_file_path": "/Publix/Transportation/ProductCategory/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "ReleaseReason": {
+      "entity_name": "ReleaseReason",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.ReleaseReason",
+        "columns": [
+          "ReleaseReasonID",
+          "ReleaseReason",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UpdatedUserID"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT ReleaseReasonID, ReleaseReason, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.ReleaseReason WHERE 1=1",
+          "tst": "SELECT ReleaseReasonID, ReleaseReason, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.ReleaseReason WHERE 1=1",
+          "stg": "SELECT ReleaseReasonID, ReleaseReason, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.ReleaseReason WHERE 1=1",
+          "prd": "SELECT ReleaseReasonID, ReleaseReason, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.ReleaseReason WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_releasereason",
+        "global_temp_view_name": "azuresql_extract_releasereason",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_releasereason",
+        "global_temp_view_name": "azuresql_transform_releasereason",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": false,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "ReleaseReason"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "ReleaseReasonID"
+        ],
+        "dedupe_key_columns": [
+          "ReleaseReasonID"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": false,
+        "target_entity": "TDPS_ReleaseReason",
+        "target_uc_schema": "transportation_trip_raw",
+        "target_file_path": "/Publix/Transportation/Trip/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "ScheduleDetails": {
+      "entity_name": "ScheduleDetails",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.ScheduleDetails",
+        "columns": [
+          "ScheduleDetailID",
+          "ScheduleTypeID",
+          "DayOfWeek",
+          "StartTime",
+          "EndTime",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UpdatedUserID"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT ScheduleDetailID, ScheduleTypeID, DayOfWeek, StartTime, EndTime, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.ScheduleDetails WHERE 1=1",
+          "tst": "SELECT ScheduleDetailID, ScheduleTypeID, DayOfWeek, StartTime, EndTime, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.ScheduleDetails WHERE 1=1",
+          "stg": "SELECT ScheduleDetailID, ScheduleTypeID, DayOfWeek, StartTime, EndTime, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.ScheduleDetails WHERE 1=1",
+          "prd": "SELECT ScheduleDetailID, ScheduleTypeID, DayOfWeek, StartTime, EndTime, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.ScheduleDetails WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_scheduledetails",
+        "global_temp_view_name": "azuresql_extract_scheduledetails",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_scheduledetails",
+        "global_temp_view_name": "azuresql_transform_scheduledetails",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": false,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "ScheduleDetails"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "ScheduleDetailID"
+        ],
+        "dedupe_key_columns": [
+          "ScheduleDetailID"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": false,
+        "target_entity": "TDPS_ScheduleDetails",
+        "target_uc_schema": "transportation_trip_raw",
+        "target_file_path": "/Publix/Transportation/Trip/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "ScheduleType": {
+      "entity_name": "ScheduleType",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.ScheduleType",
+        "columns": [
+          "ScheduleTypeID",
+          "ScheduleTypeName",
+          "CreatedDateTime",
+          "CreatedUserID"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT ScheduleTypeID, ScheduleTypeName, CreatedDateTime, CreatedUserID FROM dbo.ScheduleType WHERE 1=1",
+          "tst": "SELECT ScheduleTypeID, ScheduleTypeName, CreatedDateTime, CreatedUserID FROM dbo.ScheduleType WHERE 1=1",
+          "stg": "SELECT ScheduleTypeID, ScheduleTypeName, CreatedDateTime, CreatedUserID FROM dbo.ScheduleType WHERE 1=1",
+          "prd": "SELECT ScheduleTypeID, ScheduleTypeName, CreatedDateTime, CreatedUserID FROM dbo.ScheduleType WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_scheduletype",
+        "global_temp_view_name": "azuresql_extract_scheduletype",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_scheduletype",
+        "global_temp_view_name": "azuresql_transform_scheduletype",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": false,
+        "watermark_column": "CreatedDateTime",
+        "uc_watermark_column": "CreatedDateTime",
+        "loadtracker_entity_name": "ScheduleType"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "ScheduleTypeID"
+        ],
+        "dedupe_key_columns": [
+          "ScheduleTypeID"
+        ],
+        "dedupe_order_columns": [
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": false,
+        "target_entity": "TDPS_ScheduleType",
+        "target_uc_schema": "transportation_trip_raw",
+        "target_file_path": "/Publix/Transportation/Trip/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "SiteOverrideStandard": {
+      "entity_name": "SiteOverrideStandard",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.SiteOverrideStandard",
+        "columns": [
+          "SiteOverrideStandardID",
+          "FacilityAlias",
+          "ProductCategory",
+          "ReceivingType",
+          "PreStop",
+          "PostStop",
+          "Unload",
+          "Reload",
+          "EffectiveStartDate",
+          "EffectiveEndDate",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UpdatedUserID"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT SiteOverrideStandardID, FacilityAlias, ProductCategory, ReceivingType, PreStop, PostStop, Unload, Reload, EffectiveStartDate, EffectiveEndDate, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.SiteOverrideStandard WHERE 1=1",
+          "tst": "SELECT SiteOverrideStandardID, FacilityAlias, ProductCategory, ReceivingType, PreStop, PostStop, Unload, Reload, EffectiveStartDate, EffectiveEndDate, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.SiteOverrideStandard WHERE 1=1",
+          "stg": "SELECT SiteOverrideStandardID, FacilityAlias, ProductCategory, ReceivingType, PreStop, PostStop, Unload, Reload, EffectiveStartDate, EffectiveEndDate, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.SiteOverrideStandard WHERE 1=1",
+          "prd": "SELECT SiteOverrideStandardID, FacilityAlias, ProductCategory, ReceivingType, PreStop, PostStop, Unload, Reload, EffectiveStartDate, EffectiveEndDate, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.SiteOverrideStandard WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_siteoverridestandard",
+        "global_temp_view_name": "azuresql_extract_siteoverridestandard",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_siteoverridestandard",
+        "global_temp_view_name": "azuresql_transform_siteoverridestandard",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": false,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "SiteOverrideStandard"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "SiteOverrideStandardID"
+        ],
+        "dedupe_key_columns": [
+          "SiteOverrideStandardID"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": false,
+        "target_entity": "TDPS_SiteOverrideStandard",
+        "target_uc_schema": "transportation_facility_raw",
+        "target_file_path": "/Publix/Transportation/Facility/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "UiFunctions": {
+      "entity_name": "UiFunctions",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.UiFunctions",
+        "columns": [
+          "UiFunctionID",
+          "UiFunctionName",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UpdatedUserID"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT UiFunctionID, UiFunctionName, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.UiFunctions WHERE 1=1",
+          "tst": "SELECT UiFunctionID, UiFunctionName, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.UiFunctions WHERE 1=1",
+          "stg": "SELECT UiFunctionID, UiFunctionName, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.UiFunctions WHERE 1=1",
+          "prd": "SELECT UiFunctionID, UiFunctionName, CreatedDateTime, UpdatedDateTime, UpdatedUserID FROM dbo.UiFunctions WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_uifunctions",
+        "global_temp_view_name": "azuresql_extract_uifunctions",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_uifunctions",
+        "global_temp_view_name": "azuresql_transform_uifunctions",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": false,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "UiFunctions"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "UiFunctionID"
+        ],
+        "dedupe_key_columns": [
+          "UiFunctionID"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": false,
+        "target_entity": "TDPS_UiFunctions",
+        "target_uc_schema": "transportation_dispatchsite_raw",
+        "target_file_path": "/Publix/Transportation/DispatchSite/Raw/",
+        "target_file_format": "Delta",
+        "target_datalake_by_env": {
+          "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuttdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cutsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cutpdtlkpbx01.dfs.core.windows.net"
+        },
+        "secondary_datalake_by_env": {
+          "dev": "abfss://publixdev@cucddtlkpbx01.dfs.core.windows.net",
+          "tst": "abfss://publixtst@cuctdtlkpbx01.dfs.core.windows.net",
+          "stg": "abfss://publixstg@cucsdtlkpbx01.dfs.core.windows.net",
+          "prd": "abfss://publixprd@cucpdtlkpbx01.dfs.core.windows.net"
+        },
+        "target_unity_catalog_by_env": {
+          "dev": "ent_dtlk_dev",
+          "tst": "ent_dtlk_tst",
+          "stg": "ent_dtlk_stg",
+          "prd": "ent_dtlk_prd"
+        },
+        "secondary_unity_catalog_by_env": {
+          "dev": "entc_dtlk_dev",
+          "tst": "entc_dtlk_tst",
+          "stg": "entc_dtlk_stg",
+          "prd": "entc_dtlk_prd"
+        }
+      }
+    },
+    "Vehicle": {
+      "entity_name": "Vehicle",
+      "jdbc": {
+        "database": "azure_sql",
+        "connection_source": "target_config",
+        "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "options": {
+          "fetchsize": "10000"
+        }
+      },
+      "schema": {
+        "source_table": "dbo.Vehicle",
+        "columns": [
+          "VehicleID",
+          "VehicleType",
+          "CreatedDateTime",
+          "UpdatedDateTime",
+          "UpdatedUserId"
+        ]
+      },
+      "extract": {
+        "enabled": true,
+        "query_by_env": {
+          "dev": "SELECT VehicleID, VehicleType, CreatedDateTime, UpdatedDateTime, UpdatedUserId FROM dbo.Vehicle WHERE 1=1",
+          "tst": "SELECT VehicleID, VehicleType, CreatedDateTime, UpdatedDateTime, UpdatedUserId FROM dbo.Vehicle WHERE 1=1",
+          "stg": "SELECT VehicleID, VehicleType, CreatedDateTime, UpdatedDateTime, UpdatedUserId FROM dbo.Vehicle WHERE 1=1",
+          "prd": "SELECT VehicleID, VehicleType, CreatedDateTime, UpdatedDateTime, UpdatedUserId FROM dbo.Vehicle WHERE 1=1"
+        },
+        "temp_view_name": "azuresql_extract_vehicle",
+        "global_temp_view_name": "azuresql_extract_vehicle",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "transform": {
+        "enabled": true,
+        "temp_view_name": "azuresql_transform_vehicle",
+        "global_temp_view_name": "azuresql_transform_vehicle",
+        "validation_row_limit": 0,
+        "skip_row_count": false
+      },
+      "completion": {
+        "enabled": true
+      },
+      "incremental": {
+        "enabled": false,
+        "watermark_column": "UpdatedDateTime",
+        "uc_watermark_column": "UpdatedDateTime",
+        "loadtracker_entity_name": "Vehicle"
+      },
+      "target": {
+        "write_enabled": true,
+        "primary_key_columns": [
+          "VehicleID"
+        ],
+        "dedupe_key_columns": [
+          "VehicleID"
+        ],
+        "dedupe_order_columns": [
+          "UpdatedDateTime",
+          "CreatedDateTime"
+        ],
+        "raw_merge_on_primary_key": false,
+        "target_entity": "TDPS_Vehicle",
+        "target_uc_schema": "transportation_trip_raw",
+        "target_file_path": "/Publix/Transportation/Trip/Raw/",
         "target_file_format": "Delta",
         "target_datalake_by_env": {
           "dev": "abfss://publixdev@cutdpbxdtlk01.dfs.core.windows.net",
