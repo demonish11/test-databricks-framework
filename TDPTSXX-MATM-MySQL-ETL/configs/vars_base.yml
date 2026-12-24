@@ -8,7 +8,7 @@ variables:
     description: MySQL JDBC jar path for the current workspace.
 
   Loadtracker_Target_Catalog:
-    default: cutddbwsmndt01
+    default: ent_dtlk_dev
     description: Unity Catalog catalog for load tracking.
 
   Loadtracker_Target_Schema:
